@@ -613,8 +613,8 @@ spec:
 				g.Expect(output).To(SatisfyAll(
 					ContainSubstring("user alice on"),
 					ContainSubstring("user bob on nopass"),
-					// user david is created with 2 passwords
-					MatchRegexp("user david on .* %s %s", passwordHashRegexp, passwordHashRegexp),
+					// user david has 2 passwords; some releases (9.0.0-9.0.5) print sanitize-payload before them
+					MatchRegexp("user david on [^#]*%s %s", passwordHashRegexp, passwordHashRegexp),
 					// user edward has password.type Disabled, so its ACL entry should not contain a '#' character
 					MatchRegexp("user edward on [^#]+"),
 					ContainSubstring("user _exporter on"),
